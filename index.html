@@ -1,64 +1,59 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="sandglass">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ebe3d3" id="theme-color">
-  <meta name="description" content="gzz 四时专注计时器：流沙、潮汐、星轨、松林四种实时点阵风格，支持手动设定专注时长。">
-  <title>gzz · 流沙计时器</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a2219'/%3E%3Ccircle cx='32' cy='17' r='5' fill='%23e6b77d'/%3E%3Ccircle cx='22' cy='32' r='5' fill='%23d9b27a'/%3E%3Ccircle cx='42' cy='32' r='5' fill='%23d9b27a'/%3E%3Ccircle cx='32' cy='47' r='5' fill='%23b37a3e'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
-  <script src="vendor/sandglass-hero.js" defer></script>
-  <script src="timer.js" defer></script>
+  <meta name="theme-color" content="#971007">
+  <meta name="description" content="偶然之鱼——一片红海，一尾由飞鸟写成的鲸。">
+  <title>偶然之鱼 · A Fish by Chance</title>
+  <link rel="preload" as="image" href="assets/sea.webp" type="image/webp">
+  <link rel="stylesheet" href="home.css">
+  <script src="assets/flock.js" defer></script>
+  <script src="home.js" defer></script>
 </head>
 <body>
-  <main class="app">
-    <section class="hero-stage" id="timer-stage" aria-label="四时专注计时器">
-      <div class="hero-stage-top">
-        <span class="hero-stage-tag" id="timer-status" role="status" aria-live="polite" aria-atomic="true">实时点阵主视觉 · 计时中</span>
-        <button class="hero-macro-btn" id="macro-toggle" type="button">放大看细节</button>
-      </div>
+  <main class="stage" id="stage" aria-label="偶然之鱼。移动鼠标划过鸟群，或点击海面惊起它们。">
+    <div class="scene" aria-hidden="true">
+      <img class="sea" src="assets/sea.webp" alt="" width="1672" height="941" draggable="false" fetchpriority="high">
+      <div class="shade"></div>
+      <canvas class="flock" id="flock"></canvas>
+      <div class="grain"></div>
+    </div>
 
-      <div class="hero-aperture" id="canvas-wrap" role="button" tabindex="0" aria-label="切换画布远近并触发粒子反馈" title="点击切换特写 / 全景并触发粒子反馈">
-        <canvas id="hero-canvas" aria-hidden="true"></canvas>
-      </div>
+    <div class="tools" role="group" aria-label="浏览设置">
+      <button class="tool" id="motion" type="button" aria-label="暂停动态" title="暂停动态">
+        <svg class="ico pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+        <svg class="ico play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7Z"/></svg>
+      </button>
+      <button class="tool" id="fullscreen" type="button" aria-label="进入全屏" title="进入全屏">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>
+      </button>
+    </div>
 
-      <p class="hero-kicker" id="timer-kicker">沉下来，一粒一粒落定</p>
-      <div class="hero-clock-row">
-        <svg class="hero-clock" id="timer-clock" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="24:02"></svg>
-      </div>
-
-      <div class="hero-stage-foot">
-        <div class="switch" role="group" aria-label="切换主视觉风格">
-          <button type="button" data-set="sandglass" aria-pressed="true">流沙</button>
-          <button type="button" data-set="tide" aria-pressed="false">潮汐</button>
-          <button type="button" data-set="meridian" aria-pressed="false">星轨</button>
-          <button type="button" data-set="forest" aria-pressed="false">松林</button>
+    <footer class="credits">
+      <div class="title">
+        <div class="head">
+          <h1 class="copy">偶然之鱼</h1>
+          <span class="read-more" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
         </div>
-        <span class="hero-stage-hint">点击画布切换微距特写</span>
+        <p class="en" lang="en">A Fish by Chance</p>
       </div>
-    </section>
 
-    <section class="timer-dock" aria-label="计时控制">
-      <button class="timer-primary" id="toggle-timer" type="button">
-        <svg class="icon" data-icon="pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
-        <svg class="icon" data-icon="play" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.2-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5Z"></path></svg>
-        <svg class="icon stroke" data-icon="replay" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M20 11a8 8 0 1 0-2.34 5.66"></path><path d="M20 4v7h-7"></path></svg>
-        <span id="toggle-label">暂停</span>
+      <button class="wake" id="wake" type="button" aria-label="轻触唤醒鸟群">
+        <span>轻触唤醒</span>
+        <svg viewBox="0 0 22 32" fill="none" stroke="currentColor" aria-hidden="true"><path d="M11 1V30M4 23L11 30L18 23"/></svg>
       </button>
 
-      <form class="duration-form" id="duration-form" novalidate>
-        <label class="duration-label" for="duration-input">设定时长</label>
-        <input class="duration-input" id="duration-input" name="duration" type="text" value="25:00" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="6" placeholder="25:00" aria-describedby="duration-error" aria-invalid="false" title="按「分:秒」输入，例如 25:00；也可只填分钟数，最长 180 分钟">
-        <button class="duration-apply" id="duration-apply" type="submit">设定</button>
-        <span class="duration-error" id="duration-error" role="alert"></span>
-      </form>
+      <div class="meta">
+        <span class="instruction">划过鸟群</span>
+        <div class="edition" role="img" aria-label="仅此一幕">
+          <span class="counter">01</span><span class="rail" aria-hidden="true"></span><span class="total">01</span>
+        </div>
+      </div>
+    </footer>
 
-      <button class="timer-reset" id="reset-timer" type="button">
-        <svg class="icon stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
-        <span>重置</span>
-      </button>
-    </section>
+    <p class="sr-only" id="notice" role="status" aria-live="polite"></p>
+    <noscript><p class="noscript">开启 JavaScript，看鸟群游成一条鲸。</p></noscript>
   </main>
 </body>
 </html>

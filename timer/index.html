@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="sandglass">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ebe3d3" id="theme-color">
+  <meta name="description" content="gzz 四时专注计时器：流沙、潮汐、星轨、松林四种实时点阵风格，支持手动设定专注时长。">
+  <title>gzz · 流沙计时器</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a2219'/%3E%3Ccircle cx='32' cy='17' r='5' fill='%23e6b77d'/%3E%3Ccircle cx='22' cy='32' r='5' fill='%23d9b27a'/%3E%3Ccircle cx='42' cy='32' r='5' fill='%23d9b27a'/%3E%3Ccircle cx='32' cy='47' r='5' fill='%23b37a3e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/sandglass-hero.js" defer></script>
+  <script src="timer.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <section class="hero-stage" id="timer-stage" aria-label="四时专注计时器">
+      <div class="hero-stage-top">
+        <span class="hero-stage-tag" id="timer-status" role="status" aria-live="polite" aria-atomic="true">实时点阵主视觉 · 计时中</span>
+        <button class="hero-macro-btn" id="macro-toggle" type="button">放大看细节</button>
+      </div>
+
+      <div class="hero-aperture" id="canvas-wrap" role="button" tabindex="0" aria-label="切换画布远近并触发粒子反馈" title="点击切换特写 / 全景并触发粒子反馈">
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      </div>
+
+      <p class="hero-kicker" id="timer-kicker">沉下来，一粒一粒落定</p>
+      <div class="hero-clock-row">
+        <svg class="hero-clock" id="timer-clock" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="24:02"></svg>
+      </div>
+
+      <div class="hero-stage-foot">
+        <div class="switch" role="group" aria-label="切换主视觉风格">
+          <button type="button" data-set="sandglass" aria-pressed="true">流沙</button>
+          <button type="button" data-set="tide" aria-pressed="false">潮汐</button>
+          <button type="button" data-set="meridian" aria-pressed="false">星轨</button>
+          <button type="button" data-set="forest" aria-pressed="false">松林</button>
+        </div>
+        <span class="hero-stage-hint">点击画布切换微距特写</span>
+      </div>
+    </section>
+
+    <section class="timer-dock" aria-label="计时控制">
+      <button class="timer-primary" id="toggle-timer" type="button">
+        <svg class="icon" data-icon="pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+        <svg class="icon" data-icon="play" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.2-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5Z"></path></svg>
+        <svg class="icon stroke" data-icon="replay" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M20 11a8 8 0 1 0-2.34 5.66"></path><path d="M20 4v7h-7"></path></svg>
+        <span id="toggle-label">暂停</span>
+      </button>
+
+      <form class="duration-form" id="duration-form" novalidate>
+        <label class="duration-label" for="duration-input">设定时长</label>
+        <input class="duration-input" id="duration-input" name="duration" type="text" value="25:00" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="6" placeholder="25:00" aria-describedby="duration-error" aria-invalid="false" title="按「分:秒」输入，例如 25:00；也可只填分钟数，最长 180 分钟">
+        <button class="duration-apply" id="duration-apply" type="submit">设定</button>
+        <span class="duration-error" id="duration-error" role="alert"></span>
+      </form>
+
+      <button class="timer-reset" id="reset-timer" type="button">
+        <svg class="icon stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+        <span>重置</span>
+      </button>
+    </section>
+  </main>
+</body>
+</html>
