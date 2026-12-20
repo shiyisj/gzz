@@ -7,7 +7,6 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const motionButton = document.getElementById('motion');
   const fullscreenButton = document.getElementById('fullscreen');
-  const wakeButton = document.getElementById('wake');
   const notice = document.getElementById('notice');
 
   const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
@@ -152,10 +151,10 @@
     fullscreenButton.hidden = true;
   }
 
-  wakeButton.addEventListener('click', () => scare([0.5, 0.43]));
+  const isControl = target => Boolean(target.closest('button, a'));
 
   stage.addEventListener('pointermove', event => {
-    if (!event.isPrimary || event.target.closest('button')) return;
+    if (!event.isPrimary || isControl(event.target)) return;
     aim(event);
     if (playing && event.clientY < H * 0.81) {
       steer(event);
@@ -164,7 +163,7 @@
   });
 
   stage.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+    if (!event.isPrimary || event.button !== 0 || isControl(event.target)) return;
     aim(event);
     scare();
   });
