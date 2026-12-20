@@ -1,5 +1,7 @@
 # gzz
 
+在线地址：<https://shiyisj.github.io/gzz/>
+
 ## 偶然之鱼 · 首页
 
 打开根目录的 `index.html` 即可，无需构建或安装依赖。
