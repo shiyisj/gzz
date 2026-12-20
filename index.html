@@ -8,8 +8,10 @@
   <title>偶然之鱼 · A Fish by Chance</title>
   <link rel="preload" as="image" href="assets/sea.webp" type="image/webp">
   <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="assets/passage.css">
   <script src="assets/flock.js" defer></script>
   <script src="home.js" defer></script>
+  <script src="assets/passage.js" defer></script>
 </head>
 <body>
   <main class="stage" id="stage" aria-label="偶然之鱼。移动鼠标划过鸟群，或点击海面惊起它们。">
@@ -39,7 +41,7 @@
         <p class="en" lang="en">A Fish by Chance</p>
       </div>
 
-      <a class="wake" id="wake" href="timer/index.html" aria-label="轻触唤醒，进入计时器" title="进入计时器">
+      <a class="wake" id="wake" href="timer/index.html" data-passage="wake" aria-label="轻触唤醒，进入计时器" title="进入计时器">
         <span>轻触唤醒</span>
         <svg viewBox="0 0 22 32" fill="none" stroke="currentColor" aria-hidden="true"><path d="M11 1V30M4 23L11 30L18 23"/></svg>
       </a>

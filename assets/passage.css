@@ -1,0 +1,125 @@
+/* 入梦与醒来：红海淡成暖纸，点阵再缓缓浮现；返回时潮色沉入夜色。 */
+
+.passage {
+  --passage-duration: 640ms;
+  --passage-ease: cubic-bezier(.42, 0, .24, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  background-color: #120e0e;
+  transition: opacity var(--passage-duration) var(--passage-ease), visibility 0s linear var(--passage-duration);
+  will-change: opacity;
+}
+
+html[data-passage="wake"] .passage {
+  --passage-duration: 720ms;
+  background-color: #ebe3d3;
+  background-image: radial-gradient(circle, rgba(42, 34, 25, .09) .0625rem, transparent .07rem);
+  background-size: 1rem 1rem;
+}
+
+html.is-leaving .passage {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity var(--passage-duration) var(--passage-ease), visibility 0s linear 0s;
+}
+
+.passage-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -30vmax;
+  width: 120vmax;
+  height: 120vmax;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%) scale(.72);
+}
+
+html[data-passage="wake"] .passage-glow {
+  background: radial-gradient(circle, rgba(255, 248, 233, .95) 0%, rgba(255, 243, 219, .62) 18%, rgba(255, 236, 201, .24) 38%, rgba(255, 236, 201, 0) 67%);
+}
+
+html.is-leaving[data-passage="wake"] .passage-glow {
+  animation: passage-dawn 720ms cubic-bezier(.25, .1, .25, 1) both;
+}
+
+html[data-passage="return"] .passage-glow {
+  background: radial-gradient(circle, rgba(171, 47, 22, .62) 0%, rgba(112, 26, 15, .36) 22%, rgba(61, 13, 9, .13) 43%, rgba(61, 13, 9, 0) 67%);
+}
+
+html.is-leaving[data-passage="return"] .passage-glow {
+  animation: passage-ember var(--passage-duration) cubic-bezier(.3, 0, .3, 1) both;
+}
+
+@keyframes passage-dawn {
+  0% { opacity: 0; transform: translate(-50%, 10%) scale(.62); }
+  38% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -3%) scale(1.05); }
+}
+
+@keyframes passage-ember {
+  0% { opacity: 0; transform: translate(-50%, 8%) scale(.7); }
+  45% { opacity: .95; }
+  100% { opacity: 0; transform: translate(-50%, -3%) scale(1.05); }
+}
+
+/* 离开红海：海面轻轻向前，题签退后，让暖光接管。 */
+html.is-leaving .stage {
+  opacity: .78;
+  transform: scale(1.028);
+  transition: opacity 720ms cubic-bezier(.42, 0, .24, 1), transform 900ms cubic-bezier(.22, .61, .36, 1);
+}
+
+html.is-leaving .credits {
+  opacity: 0;
+  transform: translateY(9px);
+  transition: opacity 320ms ease, transform 420ms cubic-bezier(.4, 0, .2, 1);
+}
+
+html.is-leaving .tools {
+  opacity: 0;
+}
+
+/* 离开计时器：纸页退远，余烬从下方升起。 */
+html.is-leaving .page {
+  opacity: 0;
+  filter: blur(3px);
+  transform: translateY(-10px) scale(.982);
+  transition: opacity 420ms ease-in, filter 380ms ease-in, transform 610ms cubic-bezier(.4, 0, .2, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 红海从夜色里慢慢显影。 */
+  .scene {
+    animation: passage-sea-in 1.35s cubic-bezier(.22, .61, .36, 1) both;
+  }
+
+  /* 点阵、导航与控制台依次落定。 */
+  .page-nav {
+    animation: passage-rise-in .8s .1s cubic-bezier(.2, .65, .2, 1) both;
+  }
+
+  .hero-stage {
+    animation: passage-rise-in 1.05s .06s cubic-bezier(.2, .65, .2, 1) both;
+  }
+
+  .timer-dock {
+    animation: passage-rise-in .95s .18s cubic-bezier(.2, .65, .2, 1) both;
+  }
+}
+
+@keyframes passage-sea-in {
+  from { opacity: 0; transform: scale(1.035); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes passage-rise-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
