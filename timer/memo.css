@@ -1,29 +1,24 @@
 /* ──────────────────────────────────────────────────────────────
-   备忘录 · 偶然印刷所 — Mondo 丝网印刷风格
-   四色油墨：朱红 / 松青 / 姜黄 / 墨黑 · 米黄纸 · 套印错位 · 半调网点
+   备忘录插件（时钟页 PLUG-IN 02 与独立仓库版共用）— Mondo 丝网印刷风格
+   四色油墨：朱红 / 松青 / 姜黄 / 墨黑 · 米黄纸 · 半调网点
    ────────────────────────────────────────────────────────────── */
 
 :root {
   color-scheme: dark;
 
   --bg: #14110d;
-  --bg-2: #1c1712;
   --panel: #1a1510;
   --panel-line: #342b20;
 
   --paper: #f0e4ca;
   --paper-hi: #f8f0dd;
-  --paper-dim: #e3d3b3;
 
   --ink: #1b1712;
-  --ink-soft: #4c4133;
   --ink-faint: #6f5f49;
 
   --red: #d23f26;
-  --red-deep: #a92e1a;
   --teal: #0e6f74;
   --gold: #e0a52f;
-  --gold-deep: #b57f1c;
 
   --cream: #f0e4ca;
   --cream-dim: rgba(240, 228, 202, .68);
@@ -33,7 +28,6 @@
   --grit: url("../assets/grit.webp");
 
   --slab: "Slab Display", "Rockwell", "Roboto Slab", Georgia, "Times New Roman", serif;
-  --song: "Memo Song", "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "STSong", "SimSun", serif;
   --serif: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "STSong", "SimSun", Georgia, serif;
   --sans: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
@@ -145,199 +139,6 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   white-space: nowrap;
 }
 
-/* ── 头版海报 ─────────────────────────────────── */
-.poster {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
-  grid-template-areas: "copy art" "foot foot";
-  align-items: center;
-  column-gap: clamp(10px, 2.8vw, 36px);
-  row-gap: clamp(16px, 2.4vw, 28px);
-  padding: clamp(26px, 3.8vw, 56px) clamp(20px, 4vw, 58px) clamp(20px, 2.6vw, 30px);
-  background-color: var(--paper);
-  color: var(--ink);
-  box-shadow:
-    0 4px 0 var(--paper-dim),
-    0 5px 0 rgba(27, 23, 18, .55),
-    0 40px 70px -34px rgba(0, 0, 0, .9),
-    0 10px 26px -14px rgba(0, 0, 0, .55);
-  animation: sheet-in .85s cubic-bezier(.2, .7, .2, 1) both;
-}
-/* 纸面网点与颗粒 */
-.poster::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: radial-gradient(circle, rgba(27, 23, 18, .2) 1px, transparent 1.35px);
-  background-size: 9px 9px;
-  -webkit-mask-image: radial-gradient(78% 84% at 92% 10%, #000 0%, transparent 66%);
-  mask-image: radial-gradient(78% 84% at 92% 10%, #000 0%, transparent 66%);
-  opacity: .36;
-}
-.poster::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: var(--grit);
-  background-size: 230px;
-  mix-blend-mode: multiply;
-  opacity: .07;
-}
-
-/* 十字套准标 */
-.crop {
-  position: absolute;
-  z-index: 3;
-  width: 15px; height: 15px;
-  opacity: .62;
-  pointer-events: none;
-}
-.crop::before, .crop::after { content: ""; position: absolute; background: var(--ink); }
-.crop::before { left: 50%; top: 0; bottom: 0; width: 1.5px; transform: translateX(-50%); }
-.crop::after { top: 50%; left: 0; right: 0; height: 1.5px; transform: translateY(-50%); }
-.c-tl { top: 11px; left: 11px; }
-.c-tr { top: 11px; right: 11px; }
-.c-bl { bottom: 11px; left: 11px; }
-.c-br { bottom: 11px; right: 11px; }
-
-.poster-copy { grid-area: copy; position: relative; z-index: 1; min-width: 0; }
-
-.kicker {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .25em .75em;
-  margin: 0 0 clamp(10px, 1.5vw, 18px);
-  font: 11px/1.4 var(--mono);
-  letter-spacing: .2em;
-  color: var(--ink-soft);
-  text-transform: uppercase;
-}
-.k-dot { width: 9px; height: 9px; background: var(--red); flex: none; }
-
-.poster-title {
-  margin: 0;
-  font-family: var(--song);
-  font-weight: 900;
-  font-size: clamp(72px, 12.2vw, 150px);
-  line-height: 1.04;
-  letter-spacing: .055em;
-  color: var(--ink);
-  text-shadow: .04em .045em 0 var(--red);
-}
-.poster-sub {
-  display: flex;
-  align-items: center;
-  gap: .7em;
-  margin: clamp(10px, 1.4vw, 16px) 0 0;
-  font-family: var(--slab);
-  font-weight: 400;
-  font-size: clamp(19px, 2.2vw, 30px);
-  line-height: 1.1;
-  letter-spacing: .16em;
-  color: var(--teal);
-}
-.poster-sub::after {
-  content: "";
-  flex: 1;
-  max-width: 130px;
-  height: 4px;
-  background: var(--teal);
-}
-.poster-lede {
-  margin: clamp(14px, 2vw, 24px) 0 0;
-  max-width: 27em;
-  font-family: var(--serif);
-  font-size: clamp(15px, 1.25vw, 17.5px);
-  line-height: 2;
-  letter-spacing: .02em;
-  color: #3a3125;
-  text-wrap: balance;
-}
-.poster-specs {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 0;
-  margin: clamp(18px, 2.4vw, 28px) 0 0;
-  padding: clamp(11px, 1.4vw, 15px) 0 0;
-  border-top: 1.5px solid rgba(27, 23, 18, .78);
-  font: 11px/1.6 var(--mono);
-  letter-spacing: .12em;
-  color: var(--ink-soft);
-}
-.poster-specs li {
-  display: inline-flex;
-  align-items: center;
-  gap: .7em;
-  margin-right: 1.15em;
-  padding-right: 1.15em;
-  border-right: 1px solid rgba(27, 23, 18, .3);
-}
-.poster-specs li:last-child { margin-right: 0; padding-right: 0; border-right: 0; }
-.poster-specs b {
-  font-weight: 400;
-  color: var(--paper-hi);
-  background: var(--ink);
-  padding: 2px 6px 1px;
-  letter-spacing: .18em;
-}
-
-.poster-art {
-  grid-area: art;
-  position: relative;
-  z-index: 1;
-  margin: 0;
-  justify-self: end;
-  width: min(100%, 420px);
-}
-.poster-art svg { display: block; width: 100%; height: auto; overflow: visible; }
-.art-cap {
-  margin: 6px 2px 0;
-  text-align: right;
-  font: 10px/1.6 var(--mono);
-  letter-spacing: .16em;
-  color: var(--ink-faint);
-}
-
-.poster-foot {
-  grid-area: foot;
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  padding-top: clamp(11px, 1.5vw, 16px);
-  border-top: 2.5px solid var(--ink);
-  font: 11px/1.5 var(--mono);
-  letter-spacing: .16em;
-  color: var(--ink-soft);
-  text-transform: uppercase;
-}
-.poster-foot b { color: var(--ink); font-weight: 500; }
-.poster-foot .ed-no {
-  font-family: var(--slab);
-  font-weight: 400;
-  font-size: 16px;
-  letter-spacing: .05em;
-}
-.foot-right { display: inline-flex; align-items: center; gap: 10px; }
-.inkstrip { display: inline-flex; gap: 3px; }
-.inkstrip i { display: block; width: 13px; height: 13px; }
-.inkstrip i:nth-child(1) { background: var(--red); }
-.inkstrip i:nth-child(2) { background: var(--teal); }
-.inkstrip i:nth-child(3) { background: var(--gold); }
-.inkstrip i:nth-child(4) { background: var(--ink); }
-
 /* ── 新稿制版台 ───────────────────────────────── */
 .composer {
   position: relative;
@@ -427,12 +228,6 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   padding: 0;
   border: 0;
   min-width: 0;
-}
-.ink-label {
-  margin-right: 3px;
-  font: 10.5px/1 var(--mono);
-  letter-spacing: .2em;
-  color: var(--cream-dim);
 }
 .inks label {
   position: relative;
@@ -527,9 +322,6 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .print-btn:hover { background: #dc4a2f; transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--gold); }
 .print-btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--gold); }
 .print-btn:focus-visible { outline: 2px dashed var(--gold); outline-offset: 4px; }
-
-/* ── 备忘录墙 ─────────────────────────────────── */
-.wall { margin-top: clamp(34px, 5vw, 56px); }
 
 .wall-bar {
   display: flex;
@@ -942,25 +734,8 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .toast-act:focus-visible { outline: 2px dashed var(--gold); outline-offset: 3px; }
 
 /* ── 响应式 ───────────────────────────────────── */
-@media (max-width: 960px) {
-  .poster {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "copy" "art" "foot";
-  }
-  .poster-title { font-size: clamp(76px, 17vw, 150px); }
-  .poster-art { justify-self: center; width: min(62%, 320px); margin-top: 4px; }
-  .art-cap { text-align: center; }
-}
-
-@media (max-width: 720px) {
-  .k-est, .k-sep { display: none; }
-}
-
 @media (max-width: 640px) {
   .topbar-meta { font-size: 9.5px; letter-spacing: .12em; }
-  .poster { padding-left: 18px; padding-right: 18px; }
-  .poster-art { width: min(72%, 280px); }
-  .poster-specs li { margin-right: 1.25em; padding-right: 0; border-right: 0; }
   .composer-tip { display: none; }
   .count { margin-left: 0; }
   .print-btn { margin-left: auto; flex: 1 1 100%; justify-content: center; }
@@ -973,8 +748,6 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 @media (max-width: 430px) {
   .topbar { gap: 8px; }
   .topbar-meta { display: none; }
-  .poster-title { letter-spacing: .04em; }
-  .ink-label { display: none; }
   .tabs { gap: 2px 12px; }
   .tab { font-size: 14px; }
 }

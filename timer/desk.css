@@ -172,7 +172,6 @@
 }
 .plug-memo .composer-sheet textarea:focus { box-shadow: 5px 5px 0 var(--gold); transform: translate(-1px, -1px); }
 .plug-memo .composer-bar { margin-top: 11px; gap: 9px 10px; }
-.plug-memo .ink-label { display: none; }
 .plug-memo .ink-name { display: none; }
 .plug-memo .inks { gap: 7px; }
 .plug-memo .inks label { width: 21px; height: 21px; }
