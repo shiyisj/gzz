@@ -223,8 +223,8 @@
       const badge = $('.tab-n', tab);
       if (badge) badge.textContent = c[key];
     });
-    el.totalCount.textContent = pad(notes.length);
-    el.nextNo.textContent = pad(seq + 1);
+    if (el.totalCount) el.totalCount.textContent = pad(notes.length);
+    if (el.nextNo) el.nextNo.textContent = pad(seq + 1);
   }
 
   function renderEmpty(isEmpty) {
