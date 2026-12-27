@@ -1,11 +1,10 @@
 /* ──────────────────────────────────────────────────────────────
-   单页 · 02 CHRONOS 时钟日历 / 03–04 案头两件小插件
-   上：CHRONOS 整幅海报（iframe 载入 timer/chronos.html，等比缩放或自动定高）
-   下：两张和纸胶带贴住的小插件 —— 左 · 四时计时器 / 右 · Mondo 备忘录
-   （依赖 memo.css 的变量与卡片样式）
+   CHRONOS 时钟日历 · 四时计时器 · 备忘录
+   四幕同屏里的三块「暗房」板块：CHRONOS 等比缩放 / 计时器按高度缩进 /
+   备忘录左写右贴（宽屏）或上下排列（窄屏）。无标题栏与说明文字。
    ────────────────────────────────────────────────────────────── */
 
-/* ── 02 · CHRONOS 时钟日历 ───────────────────────────── */
+/* ── CHRONOS 海报 ─────────────────────────────────────── */
 .chronos-panel {
   position: relative;
   width: 100%;
@@ -19,7 +18,12 @@
     0 5px 0 rgba(0, 0, 0, .6),
     0 40px 64px -34px rgba(0, 0, 0, .95),
     0 10px 26px -16px rgba(0, 0, 0, .6);
-  animation: sheet-in .85s cubic-bezier(.2, .7, .2, 1) both;
+  animation: chronos-sheet-in .85s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@keyframes chronos-sheet-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }
 
 .chronos-frame {
@@ -30,7 +34,6 @@
   background: #071a22;
 }
 
-/* 700–1179：CHRONOS 固定按 1180×668 整幅海报排版，再等比缩进栏宽 */
 .chronos-panel.is-scaled { height: var(--ch, 668px); }
 
 .chronos-panel.is-scaled .chronos-frame {
@@ -43,41 +46,29 @@
   transform: scale(var(--cs, 1));
 }
 
-/* ── 03–04 · 案头两件小插件 ───────────────────────────── */
-.plugs {
-  display: grid;
-  grid-template-columns: minmax(0, .78fr) minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(30px, 4.6vw, 58px);
-  width: 100%;
-  max-width: 1040px;
-  margin-inline: auto;
-  padding-bottom: 4px;
-}
-
+/* ── 小插件卡片（计时器 / 备忘录） ─────────────────────── */
 .plug {
   position: relative;
   width: 100%;
   max-width: 100%;
   background: #1a1510;
   color: var(--paper);
-  border: 1.5px solid #3a3025;
+  border: 1.5px solid var(--card-line, #3a3025);
   box-shadow:
     0 2px 0 rgba(0, 0, 0, .5),
     0 20px 22px -16px rgba(0, 0, 0, .92),
     0 34px 50px -30px rgba(0, 0, 0, .95);
-  transition: transform .32s cubic-bezier(.2, .7, .2, 1), box-shadow .32s ease;
 }
 
-/* 两条和纸胶带，把它俩贴在这一页上 */
+/* 和纸胶带 */
 .plug::before,
 .plug::after {
   content: "";
   position: absolute;
   z-index: 6;
-  top: -11px;
-  width: 78px;
-  height: 22px;
+  top: -10px;
+  width: 66px;
+  height: 20px;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 46%),
     rgba(224, 165, 47, .93);
@@ -85,79 +76,15 @@
   pointer-events: none;
 }
 
-.plug::before { left: -22px; transform: rotate(-34deg); }
-.plug::after { right: -22px; transform: rotate(34deg); }
+.plug::before { left: -10px; transform: rotate(-34deg); }
+.plug::after { right: -10px; transform: rotate(34deg); }
 
+/* 计时器：510×640 页面缩进卡片 */
 .plug-timer {
   width: 100%;
-  max-width: 400px;
-  margin-top: 24px;
-  justify-self: end;
-  transform: rotate(-1.1deg);
-  animation: plug-fade .7s .08s ease both;
+  overflow: visible;
 }
 
-.plug-memo {
-  width: 100%;
-  max-width: 540px;
-  justify-self: start;
-  transform: rotate(.7deg);
-  animation: plug-fade .7s .18s ease both;
-}
-
-@keyframes plug-fade { from { opacity: 0; } to { opacity: 1; } }
-
-@media (hover: hover) {
-  .plug-timer:hover { transform: rotate(-1.1deg) translateY(-4px); }
-  .plug-memo:hover { transform: rotate(.7deg) translateY(-4px); }
-}
-
-.plug-bar {
-  display: flex;
-  align-items: baseline;
-  gap: 9px;
-  padding: 10px 13px 9px 14px;
-  background: var(--plug-ink, var(--red));
-  color: var(--plug-on, var(--paper-hi));
-}
-
-.plug-timer { --plug-ink: var(--teal); --plug-on: var(--paper-hi); }
-.plug-memo { --plug-ink: var(--red); --plug-on: var(--paper-hi); }
-
-.plug-no {
-  font-family: var(--slab);
-  font-weight: 400;
-  font-size: 12.5px;
-  line-height: 1;
-  letter-spacing: .08em;
-  white-space: nowrap;
-}
-
-.plug-title {
-  margin: 0;
-  font: 800 15.5px/1.2 var(--sans);
-  letter-spacing: .16em;
-  color: inherit;
-  white-space: nowrap;
-}
-
-.plug-meta {
-  margin-left: auto;
-  font: 10px/1.3 var(--mono);
-  letter-spacing: .1em;
-  white-space: nowrap;
-  opacity: .9;
-}
-
-.plug-meta b { font-weight: 500; color: inherit; }
-.plug-meta .ed-no {
-  font-family: var(--slab);
-  font-weight: 400;
-  font-size: 11.5px;
-  letter-spacing: .04em;
-}
-
-/* 插件 01：把一个 510×640 的计时器页面按比例缩进小窗 */
 .timer-box {
   position: relative;
   width: 100%;
@@ -178,55 +105,117 @@
   transform: scale(var(--s, .667));
 }
 
-/* 插件 02：备忘录压缩进小窗 */
+/* ── 备忘录：写稿 + 存根墙 ──────────────────────────────── */
+.plug-memo {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
 .plug-memo .composer {
   margin: 0;
-  padding: 12px 13px 11px;
+  padding: 12px 12px 11px;
   border: 0;
   border-bottom: 1.5px solid #322a20;
   background: #1e1813;
   box-shadow: none;
   animation: none;
 }
+
 .plug-memo .composer::before { display: none; }
-.plug-memo .composer-head { margin-bottom: 8px; }
-.plug-memo .composer-title { gap: 8px; font-size: 14.5px; letter-spacing: .18em; }
-.plug-memo .plate-tag { font-size: 10.5px; letter-spacing: .14em; }
-.plug-memo .composer-tip { font-size: 9.5px; letter-spacing: .08em; }
+
 .plug-memo .composer-sheet textarea {
-  min-height: 72px;
+  display: block;
+  width: 100%;
+  min-height: 76px;
   padding: 8px 12px;
-  font-size: 15.5px;
-  line-height: 28px;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper-hi);
+  color: var(--ink);
+  font: 400 15.5px/28px var(--serif);
+  letter-spacing: .02em;
+  caret-color: var(--red);
   resize: none;
+  outline: none;
   box-shadow: 4px 4px 0 #2c241a;
+  transition: box-shadow .16s ease, transform .16s ease, background-color .16s ease;
 }
-.plug-memo .composer-sheet textarea:focus { box-shadow: 5px 5px 0 var(--gold); transform: translate(-1px, -1px); }
-.plug-memo .composer-bar { margin-top: 11px; gap: 9px 10px; }
+
+.plug-memo .composer-sheet textarea::placeholder { color: #9a8666; opacity: 1; }
+.plug-memo .composer-sheet textarea:hover { background: #fbf4e4; }
+.plug-memo .composer-sheet textarea:focus {
+  background: #fbf4e4;
+  box-shadow: 5px 5px 0 var(--gold);
+  transform: translate(-1px, -1px);
+}
+
+.plug-memo .composer-sheet.is-shake textarea { animation: composer-nudge .36s ease; }
+
+@keyframes composer-nudge {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-3px); }
+}
+
+.plug-memo .composer-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px 10px;
+  margin-top: 11px;
+}
+
 .plug-memo .ink-name { display: none; }
 .plug-memo .inks { gap: 7px; }
 .plug-memo .inks label { width: 21px; height: 21px; }
 .plug-memo .pin-check { gap: 5px; font-size: 11px; letter-spacing: .1em; }
 .plug-memo .pin-check .box { width: 16px; height: 16px; }
 .plug-memo .count { font-size: 10px; margin-left: auto; }
+
 .plug-memo .print-btn {
+  display: inline-flex;
+  align-items: center;
   gap: 6px;
   padding: 9px 12px 8px 15px;
-  font-size: 13.5px;
+  border: 0;
+  background: var(--red);
+  color: var(--paper-hi);
+  font: 800 13.5px/1 var(--sans);
   letter-spacing: .16em;
   text-indent: .16em;
+  cursor: pointer;
   box-shadow: 4px 4px 0 var(--gold);
+  transition: transform .12s ease, box-shadow .12s ease, background-color .15s ease;
 }
+
 .plug-memo .print-btn svg { width: 14px; height: 14px; }
-.plug-memo .print-btn:hover { transform: translate(-1.5px, -1.5px); box-shadow: 5px 5px 0 var(--gold); }
+.plug-memo .print-btn:hover { background: #dc4a2f; transform: translate(-1.5px, -1.5px); box-shadow: 5px 5px 0 var(--gold); }
 .plug-memo .print-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--gold); }
+.plug-memo .print-btn:focus-visible { outline: 2px dashed var(--gold); outline-offset: 4px; }
+
+.memo-wall {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
 
 .plug-memo .wall-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  flex: none;
+  gap: 6px 8px;
   margin: 0;
   padding: 9px 13px 7px;
-  gap: 6px 8px;
   border-bottom: 1.5px solid var(--rule);
 }
+
 .plug-memo .tabs { gap: 2px 11px; }
 .plug-memo .tab { gap: 4px; padding: 4px 1px 6px; font-size: 12.5px; letter-spacing: .08em; }
 .plug-memo .tab-n { font-size: 9.5px; }
@@ -236,10 +225,12 @@
 .plug-memo .search input { width: 100%; min-width: 0; font-size: 11.5px; }
 .plug-memo .ghost-btn { padding: 5px 8px 4px; font-size: 9.5px; letter-spacing: .1em; white-space: nowrap; }
 
-/* 卡片墙在小窗里：单列、可滚动 */
+/* 存根墙：单列 / 多列由脚本按宽度分栏，可滚动 */
 .plug-scroll {
   position: relative;
-  max-height: 306px;
+  flex: 1 1 auto;
+  max-height: 340px;
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
   padding: 19px 10px 14px;
@@ -259,7 +250,9 @@
 
 .plug-fade {
   position: absolute;
-  left: 0; right: 0; bottom: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 4;
   height: 24px;
   background: linear-gradient(rgba(21, 17, 13, 0), #15110d 88%);
@@ -273,74 +266,140 @@
 .plug-scroll .e-title { font-size: 16.5px; letter-spacing: .04em; }
 .plug-scroll .e-hint { margin-top: 6px; font-size: 11.5px; line-height: 1.8; }
 
-.plugs-cap {
-  width: 100%;
-  max-width: 1040px;
-  margin: clamp(20px, 2.6vw, 30px) auto 0;
-  text-align: center;
-  font: 10.5px/1.7 var(--mono);
-  letter-spacing: .14em;
-  color: var(--cream-faint);
-  text-transform: uppercase;
-}
-
-/* ── 响应式 ───────────────────────────────────────────── */
-@media (max-width: 860px) {
-  .plugs {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    gap: 42px;
-    max-width: 560px;
-  }
-
-  .plug-timer {
-    max-width: 420px;
-    margin-top: 10px;
-    justify-self: center;
-  }
-
-  .plug-memo {
-    max-width: 500px;
-    justify-self: center;
-  }
-
-  .plug-scroll { max-height: 340px; }
-}
-
-@media (max-width: 640px) {
-  .plugs { gap: 36px; }
-}
-
+/* ── 窄屏（非一屏模式）微调 ──────────────────────────────── */
 @media (max-width: 560px) {
   .chronos-panel { border-width: 1px; }
   .chronos-frame { height: 560px; }
-  .plug-timer { margin-top: 6px; transform: rotate(-.7deg); }
-  .plug-memo { transform: rotate(.5deg); }
   .plug::before, .plug::after { width: 58px; height: 18px; top: -8px; }
   .plug::before { left: -8px; transform: rotate(-30deg); }
   .plug::after { right: -8px; transform: rotate(30deg); }
-  .plugs-cap { font-size: 9.5px; letter-spacing: .08em; }
-  .plug-meta { letter-spacing: .04em; }
-  .plug-meta .ed-no { font-size: 11px; }
+  .plug-memo .wall-bar { padding-inline: 10px; }
+  .plug-memo .tab { font-size: 12px; }
   .plug-scroll { max-height: 320px; }
 }
 
 @media (max-width: 360px) {
-  .plug-bar { gap: 5px; padding: 9px 9px 8px 10px; }
-  .plug-no { font-size: 11px; letter-spacing: .04em; }
-  .plug-title { font-size: 14px; letter-spacing: .1em; }
-  .plug-meta { font-size: 9px; letter-spacing: 0; }
-  .plug-meta .ed-no { font-size: 10px; }
-  .plug-memo .wall-bar { padding-inline: 10px; }
-  .plug-memo .tab { font-size: 12px; }
+  .plug-memo .wall-bar { padding-inline: 9px; }
+  .plug-memo .tab { font-size: 11.5px; }
 }
 
-@media (hover: hover) and (min-width: 561px) {
-  .plug-timer:hover { transform: rotate(-1.1deg) translateY(-4px); }
-  .plug-memo:hover { transform: rotate(.7deg) translateY(-4px); }
+/* ── 桌面一屏：四个板块同屏完整呈现 ─────────────────────── */
+@media (min-width: 1024px) and (min-height: 640px) and (orientation: landscape) {
+  /* CHRONOS：占满右上格，整幅海报按格高等比缩放 */
+  .row-top .board-chronos .chronos-panel {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    border: 0;
+    box-shadow:
+      0 0 0 1.5px #2c4448,
+      0 4px 0 #04141b,
+      0 5px 0 rgba(0, 0, 0, .6),
+      0 34px 54px -30px rgba(0, 0, 0, .95);
+  }
+
+  .row-top .board-chronos .chronos-panel.is-scaled { height: 100%; }
+
+  .row-top .board-chronos .chronos-panel.is-scaled .chronos-frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1180px;
+    height: 668px;
+    transform-origin: 0 0;
+    transform: scale(var(--cs, 1));
+  }
+
+  /* 计时器：占满左下格，按格高等比缩放 */
+  .row-bottom .plug-timer {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    transform: none;
+  }
+
+  .row-bottom .plug-timer .timer-box {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 备忘录：左写稿、右存根墙，占满右下格 */
+  .row-bottom .plug-memo {
+    display: grid;
+    grid-template-columns: clamp(236px, 27%, 320px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    transform: none;
+  }
+
+  .row-bottom .plug-memo .composer {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 12px 12px 11px;
+    border: 0;
+    border-right: 1.5px solid #322a20;
+  }
+
+  .row-bottom .plug-memo .composer-sheet {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .row-bottom .plug-memo .composer-sheet textarea {
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 56px;
+  }
+
+  .row-bottom .plug-memo .composer-bar {
+    flex: none;
+    margin-top: 10px;
+  }
+
+  .row-bottom .plug-memo .print-btn {
+    flex: 1 1 100%;
+    margin-left: 0;
+    justify-content: center;
+    padding: 10px 12px 9px;
+  }
+
+  .row-bottom .plug-memo .memo-wall {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .row-bottom .plug-memo .wall-bar {
+    padding: 8px 12px 7px;
+  }
+
+  .row-bottom .plug-memo .plug-scroll {
+    flex: 1 1 auto;
+    height: auto;
+    max-height: none;
+    min-height: 0;
+  }
+
+  /* 胶带收在卡片边缘以内，不撑出屏幕 */
+  .row-bottom .plug::before { left: 8px; }
+  .row-bottom .plug::after { right: 8px; }
 }
 
-@media (hover: hover) and (max-width: 560px) {
-  .plug-timer:hover { transform: rotate(-.7deg) translateY(-3px); }
-  .plug-memo:hover { transform: rotate(.5deg) translateY(-3px); }
+@media (prefers-reduced-motion: reduce) {
+  .chronos-panel,
+  .plug-memo .print-btn,
+  .plug-memo .composer-sheet textarea,
+  .plug-fade { animation: none !important; transition: none !important; }
+  .plug-memo .composer-sheet.is-shake textarea { animation: none !important; }
 }

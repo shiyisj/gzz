@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#971007">
-  <meta name="description" content="偶然之鱼 · GZZ：一页四幕——红海鸟群、CHRONOS 光阴限定版时钟月历、四时点阵计时器与 Mondo 备忘录。">
-  <title>偶然之鱼 · 红海 × CHRONOS 时钟 × 案头两件</title>
+  <meta name="description" content="偶然之鱼 · GZZ：红海鸟群、CHRONOS 时钟月历、四时点阵计时器与 Mondo 备忘录，四幕同屏。">
+  <title>偶然之鱼 · 四幕同屏</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f0e4ca'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%231b1712' stroke-width='4'/%3E%3Crect x='6' y='6' width='52' height='16' fill='%23d23f26'/%3E%3Ccircle cx='14' cy='38' r='4' fill='%231b1712'/%3E%3Crect x='24' y='35' width='26' height='5' fill='%231b1712'/%3E%3Ccircle cx='14' cy='50' r='4' fill='%230e6f74'/%3E%3Crect x='24' y='47' width='18' height='5' fill='%231b1712'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="assets/sea.webp" type="image/webp">
   <link rel="stylesheet" href="timer/memo-fonts.css">
@@ -13,159 +13,90 @@
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="timer/desk.css">
-  <link rel="stylesheet" href="assets/passage.css">
   <script src="assets/flock.js" defer></script>
-  <script src="assets/passage.js" defer></script>
   <script src="home.js" defer></script>
   <script src="timer/memo.js" defer></script>
   <script src="timer/desk.js" defer></script>
-  <script src="site.js" defer></script>
 </head>
 <body>
-  <header class="sitebar" id="sitebar">
-    <a class="brand" href="#sea" aria-label="GZZ · 回到红海">
-      <span class="brand-mark" aria-hidden="true">✦</span>
-      <span class="brand-name">GZZ <i>PRESS</i></span>
-    </a>
-    <nav class="chapters" aria-label="四幕导航">
-      <a href="#sea"><b>01</b><span>红海</span></a>
-      <a href="#chronos"><b>02</b><span>时钟</span></a>
-      <a href="#timer"><b>03</b><span>计时</span></a>
-      <a href="#memo"><b>04</b><span>备忘</span></a>
-    </nav>
-    <span class="sitebar-meta" aria-hidden="true">NO. 001 · 2026</span>
-  </header>
+  <main class="boards" id="boards" aria-label="偶然之鱼 · 四幕同屏">
+    <div class="row row-top">
+      <!-- 01 · 红海鸟群 -->
+      <section class="board board-sea" id="sea" aria-label="偶然之鱼：红海鸟群。划过或点击海面惊起它们。">
+        <div class="stage" id="stage">
+          <div class="scene" aria-hidden="true">
+            <img class="sea" src="assets/sea.webp" alt="" width="1672" height="941" draggable="false" fetchpriority="high">
+            <div class="shade"></div>
+            <canvas class="flock" id="flock"></canvas>
+            <div class="grain"></div>
+          </div>
 
-  <main class="site">
-    <!-- ── 01 · 偶然之鱼：红海鸟群 ─────────────────────────── -->
-    <section class="board board-sea" id="sea" aria-label="偶然之鱼。移动鼠标划过鸟群，或点击海面惊起它们。">
-      <div class="stage" id="stage">
-        <div class="scene" aria-hidden="true">
-          <img class="sea" src="assets/sea.webp" alt="" width="1672" height="941" draggable="false" fetchpriority="high">
-          <div class="shade"></div>
-          <canvas class="flock" id="flock"></canvas>
-          <div class="grain"></div>
+          <div class="tools" role="group" aria-label="浏览设置">
+            <button class="tool" id="motion" type="button" aria-label="暂停动态" title="暂停动态">
+              <svg class="ico pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+              <svg class="ico play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7Z"/></svg>
+            </button>
+            <button class="tool" id="fullscreen" type="button" aria-label="进入全屏" title="进入全屏">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>
+            </button>
+          </div>
+
+          <p class="sr-only" id="notice" role="status" aria-live="polite"></p>
         </div>
+      </section>
 
-        <div class="tools" role="group" aria-label="浏览设置">
-          <button class="tool" id="motion" type="button" aria-label="暂停动态" title="暂停动态">
-            <svg class="ico pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
-            <svg class="ico play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7Z"/></svg>
-          </button>
-          <button class="tool" id="fullscreen" type="button" aria-label="进入全屏" title="进入全屏">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>
-          </button>
+      <!-- 02 · CHRONOS 时钟与月历 -->
+      <section class="board board-chronos" id="chronos" aria-label="CHRONOS：指针时钟与月历">
+        <div class="chronos-panel" role="region" aria-label="CHRONOS 时钟与月历">
+          <iframe class="chronos-frame" id="chronosFrame" src="timer/chronos.html" title="CHRONOS · 指针时钟与月历" loading="eager"></iframe>
         </div>
+      </section>
+    </div>
 
-        <footer class="credits">
-          <div class="title">
-            <div class="head">
-              <h1 class="copy">偶然之鱼</h1>
-              <span class="read-more" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+    <div class="row row-bottom">
+      <!-- 03 · 四时计时器 -->
+      <section class="board board-timer" id="timer" aria-label="四时计时器：流沙、潮汐、星轨、松林">
+        <article class="plug plug-timer">
+          <div class="timer-box" id="timerBox">
+            <iframe class="timer-frame" id="timerFrame" src="timer/clock.html" title="四时专注计时器" loading="lazy"></iframe>
+          </div>
+        </article>
+      </section>
+
+      <!-- 04 · 备忘录 -->
+      <section class="board board-memo" id="memo" aria-label="Mondo 备忘录">
+        <article class="plug plug-memo">
+          <div class="composer" role="group" aria-label="写一张新备忘录">
+            <span class="sr-only" id="composerTip"></span>
+            <div class="composer-sheet">
+              <textarea id="memoInput" rows="2" maxlength="280" placeholder="此刻在想什么？写下来，我替你开印。" aria-label="新备忘录内容" spellcheck="false" autocomplete="off"></textarea>
             </div>
-            <p class="en" lang="en">A Fish by Chance</p>
+            <div class="composer-bar">
+              <fieldset class="inks">
+                <legend class="sr-only">选一种油墨</legend>
+                <label title="朱红"><input type="radio" name="ink" value="red" checked><span class="swatch s-red" aria-hidden="true"></span><span class="sr-only">朱红</span></label>
+                <label title="松青"><input type="radio" name="ink" value="teal"><span class="swatch s-teal" aria-hidden="true"></span><span class="sr-only">松青</span></label>
+                <label title="姜黄"><input type="radio" name="ink" value="gold"><span class="swatch s-gold" aria-hidden="true"></span><span class="sr-only">姜黄</span></label>
+                <label title="墨黑"><input type="radio" name="ink" value="ink"><span class="swatch s-ink" aria-hidden="true"></span><span class="sr-only">墨黑</span></label>
+                <span class="ink-name" id="inkName" aria-hidden="true">朱红</span>
+              </fieldset>
+
+              <label class="pin-check">
+                <input type="checkbox" id="pinNew">
+                <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+                <span>置顶</span>
+              </label>
+
+              <span class="count" id="countWrap"><b id="charCount">0</b>/280</span>
+
+              <button class="print-btn" id="printBtn" type="button">
+                <span>开印</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
           </div>
 
-          <a class="wake" id="wake" href="#chronos" data-passage="wake" aria-label="轻触唤醒，下潜到 CHRONOS 时钟" title="轻触唤醒">
-            <span>轻触唤醒</span>
-            <svg viewBox="0 0 22 32" fill="none" stroke="currentColor" aria-hidden="true"><path d="M11 1V30M4 23L11 30L18 23"/></svg>
-          </a>
-
-          <div class="meta">
-            <span class="instruction">划过鸟群</span>
-            <div class="edition" role="img" aria-label="四幕 · 第 01 幕">
-              <span class="counter">01</span><span class="rail" aria-hidden="true"></span><span class="total">04</span>
-            </div>
-          </div>
-        </footer>
-
-        <p class="sr-only" id="notice" role="status" aria-live="polite"></p>
-        <noscript><p class="noscript">开启 JavaScript，看鸟群游成一条鲸。</p></noscript>
-      </div>
-    </section>
-
-    <!-- ── 02 · CHRONOS · 光阴限定版 ──────────────────────── -->
-    <section class="board board-chronos" aria-labelledby="chronosTitle">
-      <div class="wrap" id="chronos">
-        <header class="sec-head">
-          <div class="sec-head-main">
-            <p class="sec-index"><span class="sec-no">02</span><span class="sec-rule" aria-hidden="true"></span><span>CHRONOS · 光阴限定版</span></p>
-            <h2 class="sec-title" id="chronosTitle">把此刻，印成一版海报</h2>
-          </div>
-          <p class="sec-desc">Mondo 丝网印风格的指针钟与月历并排：一秒一秒走，也一页一页翻。窄屏自动叠成单栏，日期、周数与年度进度都能点选。</p>
-        </header>
-
-        <div class="chronos-panel" role="region" aria-label="CHRONOS · 光阴限定版：Mondo 风格的日历与时钟">
-          <iframe class="chronos-frame" id="chronosFrame" src="timer/chronos.html" title="CHRONOS · 光阴限定版：指针时钟与月历" loading="eager"></iframe>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── 03 / 04 · 案头两件：四时计时器 + 备忘录 ─────────── -->
-    <section class="board board-desk" aria-labelledby="deskTitle">
-      <div class="wrap">
-        <header class="sec-head">
-          <div class="sec-head-main">
-            <p class="sec-index"><span class="sec-no">03–04</span><span class="sec-rule" aria-hidden="true"></span><span>THE DESK · 案头两件</span></p>
-            <h2 class="sec-title" id="deskTitle">一张一弛，贴在案头</h2>
-          </div>
-          <p class="sec-desc">左边四时点阵计时器，流沙、潮汐、星轨、松林四套风格随时切换；右边 Mondo 丝网印备忘录，写完就开印上墙。存根只留在这台设备。</p>
-        </header>
-
-        <div class="plugs">
-          <!-- 03 · 四时计时器 -->
-          <article class="plug plug-timer" id="timer" aria-labelledby="plugTimerTitle">
-            <header class="plug-bar">
-              <span class="plug-no" lang="en">PLUG-IN 01</span>
-              <h3 class="plug-title" id="plugTimerTitle">四时计时器</h3>
-              <span class="plug-meta">四种点阵</span>
-            </header>
-            <div class="timer-box" id="timerBox">
-              <iframe class="timer-frame" id="timerFrame" src="timer/clock.html" title="四时专注计时器：流沙、潮汐、星轨、松林四种实时点阵风格" loading="lazy"></iframe>
-            </div>
-          </article>
-
-          <!-- 04 · 备忘录 -->
-          <article class="plug plug-memo" id="memo" aria-labelledby="plugMemoTitle">
-            <header class="plug-bar">
-              <span class="plug-no" lang="en">PLUG-IN 02</span>
-              <h3 class="plug-title" id="plugMemoTitle">备忘录</h3>
-              <span class="plug-meta">已印 <b id="totalCount">0</b> · 下张 NO. <b class="ed-no" id="nextNo">001</b></span>
-            </header>
-
-            <div class="composer" role="group" aria-label="写一张新备忘录">
-              <div class="composer-head">
-                <h4 class="composer-title"><span class="plate-tag" lang="en">NEW PLATE</span>新稿</h4>
-                <span class="composer-tip" id="composerTip">Ctrl + Enter 开印</span>
-              </div>
-              <div class="composer-sheet">
-                <textarea id="memoInput" rows="2" maxlength="280" placeholder="此刻在想什么？写下来，我替你开印。" aria-label="新备忘录内容" spellcheck="false" autocomplete="off"></textarea>
-              </div>
-              <div class="composer-bar">
-                <fieldset class="inks">
-                  <legend class="sr-only">选一种油墨</legend>
-                  <label title="朱红"><input type="radio" name="ink" value="red" checked><span class="swatch s-red" aria-hidden="true"></span><span class="sr-only">朱红</span></label>
-                  <label title="松青"><input type="radio" name="ink" value="teal"><span class="swatch s-teal" aria-hidden="true"></span><span class="sr-only">松青</span></label>
-                  <label title="姜黄"><input type="radio" name="ink" value="gold"><span class="swatch s-gold" aria-hidden="true"></span><span class="sr-only">姜黄</span></label>
-                  <label title="墨黑"><input type="radio" name="ink" value="ink"><span class="swatch s-ink" aria-hidden="true"></span><span class="sr-only">墨黑</span></label>
-                  <span class="ink-name" id="inkName" aria-hidden="true">朱红</span>
-                </fieldset>
-
-                <label class="pin-check">
-                  <input type="checkbox" id="pinNew">
-                  <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-                  <span>置顶</span>
-                </label>
-
-                <span class="count" id="countWrap"><b id="charCount">0</b>/280</span>
-
-                <button class="print-btn" id="printBtn" type="button">
-                  <span>开印</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </button>
-              </div>
-            </div>
-
+          <div class="memo-wall">
             <div class="wall-bar">
               <div class="tabs" id="wallTabs" role="tablist" aria-label="筛选备忘录">
                 <button class="tab" type="button" role="tab" data-filter="all" aria-selected="true">全部<b class="tab-n" data-count="all">0</b></button>
@@ -192,23 +123,11 @@
               </div>
             </div>
             <div class="plug-fade" aria-hidden="true"></div>
-          </article>
-        </div>
-
-        <p class="plugs-cap" aria-hidden="true">↑ PLUG-IN 01 四时计时器 · PLUG-IN 02 备忘录 · 存根只留在这台设备</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-foot">
-    <div class="wrap">
-      <div class="colophon">
-        <span><b>GZZ PRESS</b> · 偶然印刷所 · 四色丝网 · 一版一印</span>
-        <span>存根只留在这台设备 · 不上传</span>
-        <a class="to-top" href="#sea">回到红海 <span aria-hidden="true">↑</span></a>
-      </div>
+          </div>
+        </article>
+      </section>
     </div>
-  </footer>
+  </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

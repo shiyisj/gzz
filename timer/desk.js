@@ -1,27 +1,50 @@
-/* 时钟页脚本：
-   1) CHRONOS（chronos.html）按内容自动定高——宽屏是一屏海报（668px），窄下来堆叠时跟着内容长高；
-   2) 计时器 510×640 的页面按比例缩进小窗，宽度一变就重算比例；
-   3) 两个 iframe 里各自的「返回偶然之鱼」都藏起来——回首页的入口统一放在页面顶部；
-   4) 备忘录小窗：下面还有存根时，底部渐隐提示。 */
+/* 四幕同屏脚本：
+   1) 桌面一屏模式：CHRONOS 海报 & 计时器都按各自格子的高度等比缩放；
+   2) 窄屏模式：CHRONOS 按栏宽缩放或切换自带堆叠版，计时器按宽度缩放；
+   3) 隐藏两个 iframe 内自带的返回链接；
+   4) 备忘录存根墙：下面还有存根时底部渐隐提示。 */
 (() => {
   'use strict';
+
+  const oneScreen = window.matchMedia('(min-width: 960px) and (min-height: 600px) and (orientation: landscape)');
 
   /* ── CHRONOS 时钟日历 ── */
   const chronos = document.getElementById('chronosFrame');
   const chronosBox = chronos ? chronos.closest('.chronos-panel') : null;
   if (chronos && chronosBox) {
-    const DESIGN_W = 1180; // CHRONOS 双栏整幅海报的设计宽（≥ 它自己的 1061 断点）
-    const DESIGN_H = 668;  // 整幅海报高度（内容自然高约 665）
-    const STACK_MIN = 700; // 栏宽不足 700 时改用 CHRONOS 自己的堆叠版，并随内容定高
-    let lastChronosW = 0;
+    const DESIGN_W = 1180;
+    const DESIGN_H = 668;
+    const STACK_MIN = 700;
+    let lastW = 0;
+    let lastH = 0;
+    let lastMode = null;
 
     const fitChronos = () => {
       const w = chronosBox.clientWidth;
-      if (!w || w === lastChronosW) return;
-      lastChronosW = w;
+      const h = chronosBox.clientHeight;
+      const one = oneScreen.matches;
+      if (!w) return;
+
+      if (one) {
+        if (w === lastW && h === lastH && lastMode === one) return;
+        lastW = w;
+        lastH = h;
+        lastMode = one;
+        chronos.style.removeProperty('height');
+        chronosBox.classList.add('is-scaled', 'is-fit');
+        chronosBox.style.removeProperty('--ch');
+        const s = Math.min(w / DESIGN_W, h / DESIGN_H);
+        chronosBox.style.setProperty('--cs', s.toFixed(5));
+        return;
+      }
+
+      if (w === lastW && h === lastH && lastMode === one) return;
+      lastW = w;
+      lastH = h;
+      lastMode = one;
+      chronosBox.classList.remove('is-fit');
 
       if (w >= STACK_MIN) {
-        /* 整幅海报等比缩进栏宽（减去边框，免得最底下一行被裁） */
         const cs = getComputedStyle(chronosBox);
         const borderY = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
         const s = Math.min(1, w / DESIGN_W);
@@ -31,23 +54,20 @@
         return;
       }
 
-      /* 手机：CHRONOS 自己的上下堆叠版，按内容长高（迭代收敛，vh 系数很小） */
       chronosBox.classList.remove('is-scaled');
       chronosBox.style.removeProperty('--ch');
-      let h = 560;
-      chronos.style.height = h + 'px';
+      let hh = 560;
+      chronos.style.height = hh + 'px';
       try {
         const doc = chronos.contentDocument;
         if (!doc || !doc.documentElement) return;
         for (let i = 0; i < 8; i++) {
           const need = Math.ceil(doc.documentElement.scrollHeight);
-          if (need <= h + 2 || need > 3200) break;
-          h = need;
-          chronos.style.height = h + 'px';
+          if (need <= hh + 2 || need > 3200) break;
+          hh = need;
+          chronos.style.height = hh + 'px';
         }
-      } catch (err) {
-        /* 尚未就绪或受限时忽略 */
-      }
+      } catch (err) { /* 尚未就绪或受限时忽略 */ }
     };
 
     const tidyChronos = () => {
@@ -61,21 +81,24 @@
       } catch (err) { /* 忽略 */ }
     };
 
+    const refitChronos = () => { lastW = 0; lastH = 0; lastMode = null; fitChronos(); };
+
     fitChronos();
-    if ('ResizeObserver' in window) {
-      new ResizeObserver(fitChronos).observe(chronosBox);
-    } else {
-      window.addEventListener('resize', fitChronos);
-    }
+    if ('ResizeObserver' in window) new ResizeObserver(fitChronos).observe(chronosBox);
+    else window.addEventListener('resize', fitChronos);
+    if (typeof oneScreen.addEventListener === 'function') oneScreen.addEventListener('change', refitChronos);
+    else if (typeof oneScreen.addListener === 'function') oneScreen.addListener(refitChronos);
     chronos.addEventListener('load', () => {
-      if (chronosBox.classList.contains('is-scaled')) tidyChronos();
-      else { lastChronosW = 0; fitChronos(); }
+      refitChronos();
       tidyChronos();
     });
     window.addEventListener('load', () => {
-      lastChronosW = 0;
-      fitChronos();
+      refitChronos();
+      tidyChronos();
     });
+    tidyChronos();
+    window.setTimeout(tidyChronos, 260);
+    window.setTimeout(tidyChronos, 1100);
   }
 
   /* ── 四时计时器小窗 ── */
@@ -85,14 +108,28 @@
     const DESIGN_W = 510;
     const DESIGN_H = 640;
     let lastW = 0;
+    let lastH = 0;
+    let lastMode = null;
 
     const fit = () => {
       const w = box.clientWidth;
-      if (!w || w === lastW) return;
+      const h = box.clientHeight;
+      const one = oneScreen.matches;
+      if (!w) return;
+      if (w === lastW && h === lastH && lastMode === one) return;
       lastW = w;
-      const s = w / DESIGN_W;
-      box.style.height = (DESIGN_H * s).toFixed(1) + 'px';
-      frame.style.setProperty('--s', s.toFixed(4));
+      lastH = h;
+      lastMode = one;
+
+      if (one) {
+        box.style.removeProperty('height');
+        const s = Math.min(w / DESIGN_W, h / DESIGN_H);
+        frame.style.setProperty('--s', s.toFixed(5));
+      } else {
+        const s = w / DESIGN_W;
+        box.style.height = (DESIGN_H * s).toFixed(1) + 'px';
+        frame.style.setProperty('--s', s.toFixed(4));
+      }
     };
 
     const tidy = () => {
@@ -106,17 +143,20 @@
       } catch (err) { /* 忽略 */ }
     };
 
+    const refit = () => { lastW = 0; lastH = 0; lastMode = null; fit(); };
+
     fit();
-    if ('ResizeObserver' in window) {
-      new ResizeObserver(fit).observe(box);
-    } else {
-      window.addEventListener('resize', fit);
-    }
-    frame.addEventListener('load', tidy);
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box);
+    else window.addEventListener('resize', fit);
+    if (typeof oneScreen.addEventListener === 'function') oneScreen.addEventListener('change', refit);
+    else if (typeof oneScreen.addListener === 'function') oneScreen.addListener(refit);
+    frame.addEventListener('load', () => { refit(); tidy(); });
     tidy();
+    window.setTimeout(tidy, 260);
+    window.setTimeout(tidy, 1100);
   }
 
-  /* ── 备忘录小窗：底部渐隐提示还有存根 ── */
+  /* ── 备忘录存根墙：底部渐隐提示 ── */
   const scroller = document.getElementById('plugScroll');
   const plugMemo = scroller ? scroller.closest('.plug-memo') : null;
 
@@ -131,6 +171,8 @@
   if (scroller && plugMemo) {
     scroller.addEventListener('scroll', syncFade, { passive: true });
     window.addEventListener('resize', syncFade);
+    if (typeof oneScreen.addEventListener === 'function') oneScreen.addEventListener('change', () => window.setTimeout(syncFade, 60));
+    if ('ResizeObserver' in window) new ResizeObserver(syncFade).observe(scroller);
     if ('MutationObserver' in window) {
       new MutationObserver(syncFade).observe(scroller, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
     }
