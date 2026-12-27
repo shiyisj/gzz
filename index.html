@@ -4,57 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#971007">
-  <meta name="description" content="GZZ：红海鸟群、CHRONOS 时钟月历、四时点阵计时器与 Mondo 备忘录，四幕同屏。">
-  <title>四幕同屏</title>
+  <meta name="description" content="GZZ：CHRONOS 时钟月历、四时点阵计时器与 Mondo 备忘录，同屏一页。">
+  <title>三幕同屏</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f0e4ca'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%231b1712' stroke-width='4'/%3E%3Crect x='6' y='6' width='52' height='16' fill='%23d23f26'/%3E%3Ccircle cx='14' cy='38' r='4' fill='%231b1712'/%3E%3Crect x='24' y='35' width='26' height='5' fill='%231b1712'/%3E%3Ccircle cx='14' cy='50' r='4' fill='%230e6f74'/%3E%3Crect x='24' y='47' width='18' height='5' fill='%231b1712'/%3E%3C/svg%3E">
-  <link rel="preload" as="image" href="assets/sea.webp" type="image/webp">
   <link rel="stylesheet" href="timer/memo-fonts.css">
   <link rel="stylesheet" href="timer/memo.css">
   <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="timer/desk.css">
-  <script src="assets/flock.js" defer></script>
-  <script src="home.js" defer></script>
   <script src="timer/memo.js" defer></script>
   <script src="timer/desk.js" defer></script>
 </head>
 <body>
-  <main class="boards" id="boards" aria-label="四幕同屏">
+  <main class="boards" id="boards" aria-label="同屏三幕">
     <div class="row row-top">
-      <!-- 01 · 红海鸟群 -->
-      <section class="board board-sea" id="sea" aria-label="红海鸟群。划过或点击海面惊起它们。">
-        <div class="stage" id="stage">
-          <div class="scene" aria-hidden="true">
-            <img class="sea" src="assets/sea.webp" alt="" width="1672" height="941" draggable="false" fetchpriority="high">
-            <div class="shade"></div>
-            <canvas class="flock" id="flock"></canvas>
-            <div class="grain"></div>
-          </div>
-
-          <div class="tools" role="group" aria-label="浏览设置">
-            <button class="tool" id="motion" type="button" aria-label="暂停动态" title="暂停动态">
-              <svg class="ico pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
-              <svg class="ico play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7Z"/></svg>
-            </button>
-            <button class="tool" id="fullscreen" type="button" aria-label="进入全屏" title="进入全屏">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>
-            </button>
-          </div>
-
-          <p class="sr-only" id="notice" role="status" aria-live="polite"></p>
-        </div>
-      </section>
-
-      <!-- 02 · CHRONOS 时钟与月历 -->
+      <!-- 01 · CHRONOS 时钟与月历 -->
       <section class="board board-chronos" id="chronos" aria-label="CHRONOS：指针时钟与月历">
         <div class="chronos-panel" role="region" aria-label="CHRONOS 时钟与月历">
           <iframe class="chronos-frame" id="chronosFrame" src="timer/chronos.html" title="CHRONOS · 指针时钟与月历" loading="eager"></iframe>
         </div>
       </section>
-    </div>
 
-    <div class="row row-bottom">
-      <!-- 03 · 四时计时器 -->
+      <!-- 02 · 四时计时器 -->
       <section class="board board-timer" id="timer" aria-label="四时计时器：流沙、潮汐、星轨、松林">
         <article class="plug plug-timer">
           <div class="timer-box" id="timerBox">
@@ -62,8 +32,10 @@
           </div>
         </article>
       </section>
+    </div>
 
-      <!-- 04 · 备忘录 -->
+    <div class="row row-bottom">
+      <!-- 03 · 备忘录 -->
       <section class="board board-memo" id="memo" aria-label="Mondo 备忘录">
         <article class="plug plug-memo">
           <div class="composer" role="group" aria-label="写一张新备忘录">

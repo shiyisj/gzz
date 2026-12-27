@@ -1,6 +1,6 @@
 /* ──────────────────────────────────────────────────────────────
    CHRONOS 时钟日历 · 四时计时器 · 备忘录
-   四幕同屏里的三块「暗房」板块：CHRONOS 等比缩放 / 计时器按高度缩进 /
+   三幕同屏里的三块「暗房」板块：CHRONOS 等比缩放 / 计时器按高度缩进 /
    备忘录左写右贴（宽屏）或上下排列（窄屏）。无标题栏与说明文字。
    ────────────────────────────────────────────────────────────── */
 
@@ -283,9 +283,9 @@
   .plug-memo .tab { font-size: 11.5px; }
 }
 
-/* ── 桌面一屏：四个板块同屏完整呈现 ─────────────────────── */
-@media (min-width: 1024px) and (min-height: 640px) and (orientation: landscape) {
-  /* CHRONOS：占满右上格，整幅海报按格高等比缩放 */
+/* ── 桌面一屏：三块同屏完整呈现 ─────────────────────────── */
+@media (min-width: 960px) and (min-height: 600px) and (orientation: landscape) {
+  /* CHRONOS：占满上排左侧，整幅海报按排高等比缩放 */
   .row-top .board-chronos .chronos-panel {
     width: 100%;
     height: 100%;
@@ -311,8 +311,8 @@
     transform: scale(var(--cs, 1));
   }
 
-  /* 计时器：占满左下格，按格高等比缩放 */
-  .row-bottom .plug-timer {
+  /* 计时器：占满上排右侧，按排高等比缩放 */
+  .row-top .plug-timer {
     width: 100%;
     height: 100%;
     max-width: none;
@@ -320,12 +320,12 @@
     transform: none;
   }
 
-  .row-bottom .plug-timer .timer-box {
+  .row-top .plug-timer .timer-box {
     width: 100%;
     height: 100%;
   }
 
-  /* 备忘录：左写稿、右存根墙，占满右下格 */
+  /* 备忘录：贯穿整行，左写稿、右存根墙 */
   .row-bottom .plug-memo {
     display: grid;
     grid-template-columns: clamp(236px, 27%, 320px) minmax(0, 1fr);
@@ -392,7 +392,9 @@
   }
 
   /* 胶带收在卡片边缘以内，不撑出屏幕 */
+  .row-top .plug::before,
   .row-bottom .plug::before { left: 8px; }
+  .row-top .plug::after,
   .row-bottom .plug::after { right: 8px; }
 }
 
