@@ -19,6 +19,7 @@
   let clock = 0;
   let previousTime = 0;
   let playing = !reduceMotion.matches;
+  let inView = true;
   let lastMove = -Infinity;
   let wind = 0;
   let pulse = 0;
@@ -91,7 +92,7 @@
 
   function tick(now) {
     frame = 0;
-    if (document.hidden) {
+    if (document.hidden || !inView) {
       previousTime = 0;
       return;
     }
@@ -203,6 +204,19 @@
   };
   if (typeof ResizeObserver === 'function') new ResizeObserver(relayout).observe(stage);
   else window.addEventListener('resize', relayout);
+
+  /* 单页里红海滚出视野后停掉渲染，回来再继续 */
+  if (typeof IntersectionObserver === 'function') {
+    new IntersectionObserver((entries) => {
+      const next = entries.some((entry) => entry.isIntersecting);
+      if (next === inView) return;
+      inView = next;
+      previousTime = 0;
+      frame && cancelAnimationFrame(frame);
+      frame = 0;
+      if (inView) schedule();
+    }, { threshold: 0.02 }).observe(stage);
+  }
 
   const followPreference = event => setPlaying(!event.matches);
   if (typeof reduceMotion.addEventListener === 'function') reduceMotion.addEventListener('change', followPreference);
