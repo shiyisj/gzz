@@ -106,7 +106,6 @@
 
   const MAX_SECONDS = 180 * 60;
   const clockSvg = document.getElementById('timer-clock');
-  const statusEl = document.getElementById('timer-status');
   const kickerEl = document.getElementById('timer-kicker');
   const stageEl = document.getElementById('timer-stage');
   const toggleBtn = document.getElementById('toggle-timer');
@@ -153,15 +152,7 @@
     }
   }
 
-  const STATUS_LABEL = {
-    running: '计时中',
-    paused: '已暂停',
-    ready: '待开始',
-    finished: '已结束',
-  };
-
   function updateControls() {
-    statusEl.textContent = `实时点阵主视觉 · ${STATUS_LABEL[state.status]}`;
     stageEl.dataset.status = state.status;
 
     const view = {
@@ -283,7 +274,6 @@
   let engineApi = null;
   const canvas = document.getElementById('hero-canvas');
   const wrap = document.getElementById('canvas-wrap');
-  const macroBtn = document.getElementById('macro-toggle');
 
   if (window.SandglassHero && canvas && wrap) {
     const { createEngine, DotCanvas, HERO_PALETTES } = window.SandglassHero;
@@ -296,10 +286,9 @@
     };
 
     let cssSize = 0;
-    let macro = false;
     let visible = true;
     let artTime = 0;
-    let lastFrame = 0;
+    let lastFrame = -Infinity;
     let lastStamp = null;
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -321,26 +310,6 @@
         visible = entries.some((entry) => entry.isIntersecting);
       }).observe(wrap);
     }
-
-    const flipMacro = () => {
-      macro = !macro;
-      stageEl.classList.toggle('is-macro', macro);
-      macroBtn.textContent = macro ? '拉远看全景' : '放大看细节';
-      macroBtn.setAttribute('aria-pressed', String(macro));
-      engines[motif].burst();
-    };
-
-    wrap.addEventListener('click', flipMacro);
-    macroBtn.setAttribute('aria-pressed', 'false');
-    macroBtn.addEventListener('click', flipMacro);
-
-    window.addEventListener('keydown', (event) => {
-      if (event.target !== wrap) return;
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        flipMacro();
-      }
-    });
 
     engineApi = {
       onFinished() {

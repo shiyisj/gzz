@@ -1,7 +1,6 @@
 /* 三幕同屏脚本：
-   1) 桌面一屏模式：CHRONOS 海报按格子高度等比缩放；计时器直接铺满格子，
-      格子较矮时切换紧凑排版；窄屏模式：CHRONOS 按栏宽缩放或切换自带堆叠版，
-      计时器随内容自适应高度；
+   1) 桌面一屏模式：CHRONOS 海报按格子高度等比缩放；计时器直接铺满格子并使用
+      紧凑排版；窄屏模式：CHRONOS 按栏宽缩放或切换自带堆叠版，计时器随内容自适应高度；
    2) 隐藏 CHRONOS iframe 内自带的返回链接；
    3) 备忘录存根墙：下面还有存根时底部渐隐提示。 */
 (() => {
@@ -106,7 +105,6 @@
   const frame = document.getElementById('timerFrame');
   const box = document.getElementById('timerBox');
   if (frame && box) {
-    const COMPACT_BELOW = 640;
     let lastW = 0;
     let lastH = 0;
     let lastMode = null;
@@ -130,7 +128,7 @@
         lastH = h;
         lastMode = one;
         box.style.removeProperty('height');
-        try { setEmbed(frame.contentDocument, h < COMPACT_BELOW); } catch (err) { /* 忽略 */ }
+        try { setEmbed(frame.contentDocument, true); } catch (err) { /* 忽略 */ }
         return;
       }
 

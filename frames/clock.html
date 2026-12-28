@@ -15,12 +15,7 @@
   <div class="page">
     <main class="app">
     <section class="hero-stage" id="timer-stage" aria-label="四时专注计时器">
-      <div class="hero-stage-top">
-        <span class="hero-stage-tag" id="timer-status" role="status" aria-live="polite" aria-atomic="true">实时点阵主视觉 · 计时中</span>
-        <button class="hero-macro-btn" id="macro-toggle" type="button">放大看细节</button>
-      </div>
-
-      <div class="hero-aperture" id="canvas-wrap" role="button" tabindex="0" aria-label="切换画布远近并触发粒子反馈" title="点击切换特写 / 全景并触发粒子反馈">
+      <div class="hero-aperture" id="canvas-wrap">
         <canvas id="hero-canvas" aria-hidden="true"></canvas>
       </div>
 
@@ -36,7 +31,6 @@
           <button type="button" data-set="meridian" aria-pressed="false">星轨</button>
           <button type="button" data-set="forest" aria-pressed="false">松林</button>
         </div>
-        <span class="hero-stage-hint">点击画布切换微距特写</span>
       </div>
     </section>
 
