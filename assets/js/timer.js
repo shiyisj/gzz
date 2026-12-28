@@ -122,6 +122,7 @@
     durationMs: 25 * 60 * 1000,
     remainingMs: 25 * 60 * 1000,
     deadline: performance.now() + 25 * 60 * 1000,
+    ceilingMs: 25 * 60 * 1000,
     shownSeconds: null,
   };
 
@@ -134,7 +135,8 @@
 
   function syncClock(now, force) {
     if (state.status === 'running') {
-      state.remainingMs = Math.max(0, state.deadline - now);
+      // A frame timestamp can predate the click that set the deadline; never count above the starting balance
+      state.remainingMs = Math.min(state.ceilingMs, Math.max(0, state.deadline - now));
       if (state.remainingMs <= 0) {
         state.remainingMs = 0;
         state.deadline = null;
@@ -143,7 +145,7 @@
         if (engineApi) engineApi.onFinished();
       }
     }
-    const seconds = Math.ceil(state.remainingMs / 1000);
+    const seconds = Math.ceil(Math.max(0, state.remainingMs) / 1000);
     if (force || seconds !== state.shownSeconds) {
       state.shownSeconds = seconds;
       const blinkOff = !force && state.status === 'running' && seconds % 2 === 0;
@@ -179,7 +181,7 @@
 
   function pauseTimer() {
     if (state.status !== 'running') return;
-    state.remainingMs = Math.max(0, state.deadline - performance.now());
+    state.remainingMs = Math.min(state.ceilingMs, Math.max(0, state.deadline - performance.now()));
     state.deadline = null;
     state.status = 'paused';
     updateControls();
@@ -190,6 +192,7 @@
     if (state.status === 'finished' || state.remainingMs <= 0) {
       state.remainingMs = state.durationMs;
     }
+    state.ceilingMs = state.remainingMs;
     state.deadline = performance.now() + state.remainingMs;
     state.status = 'running';
     updateControls();

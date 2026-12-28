@@ -726,6 +726,126 @@ button {
   }
 }
 
+/* 嵌入桌面一屏时的紧凑比例：保留真实像素字号，不缩放整个文档 */
+html[data-embed="compact"] body {
+  padding: 5px clamp(6px, 2vw, 10px);
+  align-items: center;
+}
+
+html[data-embed="compact"] .app {
+  gap: 6px;
+}
+
+html[data-embed="compact"] .hero-stage {
+  padding: 12px clamp(12px, 4vw, 18px) 10px;
+  border-radius: 20px;
+}
+
+html[data-embed="compact"] .hero-stage-top {
+  margin-bottom: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+html[data-embed="compact"] .hero-stage-tag {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+html[data-embed="compact"] .hero-macro-btn {
+  padding: 2px 8px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+html[data-embed="compact"] .hero-aperture {
+  width: min(300px, 100%, calc(90svh - 170px));
+  border-radius: 16px;
+}
+
+html[data-embed="compact"] .hero-kicker {
+  margin: 6px 0 2px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+html[data-embed="compact"] .hero-clock-row {
+  margin: 1px 0 3px;
+  min-height: 30px;
+}
+
+html[data-embed="compact"] .hero-clock {
+  height: 30px;
+}
+
+html[data-embed="compact"] .hero-stage-foot {
+  padding-top: 7px;
+}
+
+html[data-embed="compact"] .switch {
+  padding: 2px;
+  gap: 2px;
+}
+
+html[data-embed="compact"] .switch button {
+  padding: 3px 11px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+html[data-embed="compact"] .timer-dock {
+  --control-h: 32px;
+  width: 100%;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 16px;
+}
+
+html[data-embed="compact"] .timer-primary {
+  flex: 1 1 auto;
+  gap: 4px;
+  padding: 0 7px;
+  font-size: 13px;
+}
+
+html[data-embed="compact"] .duration-form {
+  order: 0;
+  flex: 0 1 auto;
+  gap: 3px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+html[data-embed="compact"] .duration-label {
+  font-size: 11px;
+}
+
+html[data-embed="compact"] .duration-input {
+  flex: none;
+  width: 50px;
+  max-width: none;
+  padding: 0 2px;
+  font-size: 12.5px;
+}
+
+html[data-embed="compact"] .duration-apply {
+  padding: 0 7px;
+  font-size: 12px;
+}
+
+html[data-embed="compact"] .timer-reset {
+  gap: 3px;
+  padding: 0 3px;
+  font-size: 12.5px;
+}
+
+@media (max-width: 304px) {
+  html[data-embed="compact"] .duration-label {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,4 +1,141 @@
 /* ──────────────────────────────────────────────────────────────
+   三幕同屏 · 版式框架
+   桌面（≥960×600 横向）：固定一屏 —— 上排 CHRONOS + 四时计时器并排居中，
+   下排 备忘录铺满整行；全部按视口比例铺满，不出现滚动条；窄屏 / 竖屏纵向排列。
+   页面不设标题、导航、说明与页脚文字，只保留三个板块本体。
+   ────────────────────────────────────────────────────────────── */
+
+:root {
+  --pad-x: clamp(12px, 2.2vw, 20px);
+  --pad-y: clamp(12px, 2.4vw, 20px);
+  --gap: clamp(12px, 2.2vw, 20px);
+  --card-line: #3a3025;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100svh;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.boards {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--pad-y) var(--pad-x);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 3vw, 26px);
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  width: 100%;
+  min-width: 0;
+}
+
+.board {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 窄屏：时钟、计时器、备忘录依次排开 */
+.board-chronos { width: 100%; }
+
+.board-timer {
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.board-memo { width: 100%; }
+
+/* ── 桌面一屏：三块同屏完整呈现 ─────────────────────────── */
+@media (min-width: 960px) and (min-height: 680px) and (orientation: landscape) {
+  :root {
+    --pad-x: clamp(12px, 1.25vw, 18px);
+    --pad-y: clamp(10px, 1.4vh, 16px);
+    --gap: clamp(10px, 1.4vh, 16px);
+    /* 上排随视口长高，同时为下排保留可用的书写与存根高度 */
+    --top-h: min(
+      760px,
+      calc(100svh - var(--pad-y) - var(--pad-y) - var(--gap) - clamp(300px, 32vh, 460px)),
+      calc((100vw - var(--pad-x) - var(--pad-x) - var(--gap)) / 2.563342)
+    );
+    --bottom-h: calc(100svh - var(--pad-y) - var(--pad-y) - var(--gap) - var(--top-h));
+    /* 下排与上排的实际宽度一致，三块共用同一组左右边缘 */
+    --stage-w: calc(var(--top-h) * 2.563342 + var(--gap));
+  }
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .boards {
+    width: min(100%, calc(var(--stage-w) + var(--pad-x) + var(--pad-x)));
+    max-width: 2200px;
+    height: 100svh;
+    padding: var(--pad-y) var(--pad-x);
+    gap: var(--gap);
+  }
+
+  .row {
+    flex-direction: row;
+    gap: var(--gap);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .row-top {
+    flex: 0 0 var(--top-h);
+    height: var(--top-h);
+    justify-content: space-between;
+  }
+
+  .row-bottom {
+    flex: 1 1 0;
+    height: var(--bottom-h);
+    min-height: 0;
+  }
+
+  .board-chronos {
+    flex: 0 0 auto;
+    width: calc(var(--top-h) * 1.766467);
+    height: 100%;
+  }
+
+  .board-timer {
+    flex: 0 0 auto;
+    width: calc(var(--top-h) * 0.796875);
+    max-width: none;
+    height: 100%;
+    margin: 0;
+  }
+
+  .board-memo {
+    flex: 1 1 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+
+/* ──────────────────────────────────────────────────────────────
+   三幕同屏 · 组件样式（CHRONOS / 计时器 / 备忘录）
+   ────────────────────────────────────────────────────────────── */
+
+/* ──────────────────────────────────────────────────────────────
    CHRONOS 时钟日历 · 四时计时器 · 备忘录
    三幕同屏里的三块「暗房」板块：CHRONOS 等比缩放 / 计时器按高度缩进 /
    备忘录左写右贴（宽屏）或上下排列（窄屏）。无标题栏与说明文字。
@@ -88,21 +225,19 @@
 .timer-box {
   position: relative;
   width: 100%;
-  height: 426px;
+  height: 640px;
   overflow: hidden;
   background: #ebe3d3;
 }
 
 .timer-frame {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 510px;
-  height: 640px;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
   border: 0;
   background: #ebe3d3;
-  transform-origin: 0 0;
-  transform: scale(var(--s, .667));
 }
 
 /* ── 备忘录：写稿 + 存根墙 ──────────────────────────────── */
@@ -284,7 +419,7 @@
 }
 
 /* ── 桌面一屏：三块同屏完整呈现 ─────────────────────────── */
-@media (min-width: 960px) and (min-height: 600px) and (orientation: landscape) {
+@media (min-width: 960px) and (min-height: 680px) and (orientation: landscape) {
   /* CHRONOS：占满上排左侧，整幅海报按排高等比缩放 */
   .row-top .board-chronos .chronos-panel {
     width: 100%;
@@ -389,13 +524,21 @@
     height: auto;
     max-height: none;
     min-height: 0;
+    padding-block: 18px 16px;
   }
 
-  /* 胶带收在卡片边缘以内，不撑出屏幕 */
+  /* 一屏模式下把存根收紧一点，矮屏也能完整看到第一排的操作栏 */
+  .row-bottom .plug-memo .note-band { padding: 11px 16px 9px; }
+  .row-bottom .plug-memo .note-no { font-size: 24px; }
+  .row-bottom .plug-memo .note-body { padding: 12px 14px 10px; }
+  .row-bottom .plug-memo .note-text { font-size: clamp(16.5px, 1.22vw, 17.5px); line-height: 1.7; }
+  .row-bottom .plug-memo .note-foot { padding-block: 6px 7px; }
+
+  /* 一屏模式控件贴近卡片右上角，只保留左侧胶带，避免装饰遮住按钮 */
   .row-top .plug::before,
   .row-bottom .plug::before { left: 8px; }
   .row-top .plug::after,
-  .row-bottom .plug::after { right: 8px; }
+  .row-bottom .plug::after { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -7,12 +7,10 @@
   <meta name="description" content="GZZ：CHRONOS 时钟月历、四时点阵计时器与 Mondo 备忘录，同屏一页。">
   <title>三幕同屏</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f0e4ca'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%231b1712' stroke-width='4'/%3E%3Crect x='6' y='6' width='52' height='16' fill='%23d23f26'/%3E%3Ccircle cx='14' cy='38' r='4' fill='%231b1712'/%3E%3Crect x='24' y='35' width='26' height='5' fill='%231b1712'/%3E%3Ccircle cx='14' cy='50' r='4' fill='%230e6f74'/%3E%3Crect x='24' y='47' width='18' height='5' fill='%231b1712'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="timer/memo-fonts.css">
-  <link rel="stylesheet" href="timer/memo.css">
-  <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="timer/desk.css">
-  <script src="timer/memo.js" defer></script>
-  <script src="timer/desk.js" defer></script>
+  <link rel="stylesheet" href="assets/css/memo.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/memo.js" defer></script>
+  <script src="assets/js/desk.js" defer></script>
 </head>
 <body>
   <main class="boards" id="boards" aria-label="同屏三幕">
@@ -20,7 +18,7 @@
       <!-- 01 · CHRONOS 时钟与月历 -->
       <section class="board board-chronos" id="chronos" aria-label="CHRONOS：指针时钟与月历">
         <div class="chronos-panel" role="region" aria-label="CHRONOS 时钟与月历">
-          <iframe class="chronos-frame" id="chronosFrame" src="timer/chronos.html" title="CHRONOS · 指针时钟与月历" loading="eager"></iframe>
+          <iframe class="chronos-frame" id="chronosFrame" src="frames/chronos.html" title="CHRONOS · 指针时钟与月历" loading="eager"></iframe>
         </div>
       </section>
 
@@ -28,7 +26,7 @@
       <section class="board board-timer" id="timer" aria-label="四时计时器：流沙、潮汐、星轨、松林">
         <article class="plug plug-timer">
           <div class="timer-box" id="timerBox">
-            <iframe class="timer-frame" id="timerFrame" src="timer/clock.html" title="四时专注计时器" loading="lazy"></iframe>
+            <iframe class="timer-frame" id="timerFrame" src="frames/clock.html" title="四时专注计时器" loading="lazy"></iframe>
           </div>
         </article>
       </section>
